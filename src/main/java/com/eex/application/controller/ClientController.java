@@ -5,6 +5,7 @@ import com.eex.domain.service.ClientService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,6 +14,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/clients")
 @RequiredArgsConstructor
+@Secured("USER")
 public class ClientController {
     private final ClientService clientService;
 

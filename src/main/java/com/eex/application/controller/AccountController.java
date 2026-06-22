@@ -3,8 +3,10 @@ package com.eex.application.controller;
 import com.eex.domain.entity.Account;
 import com.eex.domain.service.AccountService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Role;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,6 +15,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/accounts")
 @RequiredArgsConstructor
+@Secured("USER")
 public class AccountController {
     private final AccountService accountService;
 
@@ -49,7 +52,24 @@ public class AccountController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Account> updateAccount(@PathVariable Integer id, @RequestBody Account accountDetails) {
+        // une Entité (Account en pararmètre d'un DTO) ??
         try {
+            Account updatedAccount = accountService.updateAccount(id, accountDetails);
+            return new ResponseEntity<>(updatedAccount, HttpStatus.OK);
+        } catch (RuntimeException e) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @PutMapping("/updateName/{id}")
+    public ResponseEntity<Account> updateAccountName(@PathVariable Integer id, @RequestBody String accountName) {
+        // une Entité (Account en pararmètre d'un DTO) ??
+        try {
+
+            // modify only name
+            Account accountDetails = new Account();
+            accountDetails.setName(accountName);
+
             Account updatedAccount = accountService.updateAccount(id, accountDetails);
             return new ResponseEntity<>(updatedAccount, HttpStatus.OK);
         } catch (RuntimeException e) {
